@@ -21,7 +21,7 @@ function pin(id,kind,p,title){
   if(layers[id])return layers[id].setLatLng(p)
   return layers[id]=L.marker(p,{title,alt:title,zIndexOffset:kind==='rider'?999:0,icon:L.divIcon({className:'pin '+kind,iconSize:[30,30],html:title[0]})}).addTo(map)
 }
-function draw(coords){line?.remove();line=coords&&L.polyline(coords,{color:'#0071e3',weight:5,opacity:.9}).addTo(map)}
+function draw(coords){line?.remove();line=coords&&L.polyline(coords,{color:'#000',weight:5,opacity:.9}).addTo(map)}
 const fit=(...p)=>map.fitBounds(L.latLngBounds(p.filter(Boolean)),{padding:[60,60],maxZoom:16})
 pin('shop','shop',shop,'Shop')
 const nav=a=>$('#nav').innerHTML=`<a href="#" ${a?'':'aria-current="page"'}>Checkout</a><a href="#shop" ${a?'aria-current="page"':''}>Merchant</a>`
