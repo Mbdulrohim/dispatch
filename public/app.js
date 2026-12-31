@@ -21,7 +21,7 @@ function pin(id,kind,p,title){
   if(layers[id])return layers[id].setLatLng(p)
   return layers[id]=L.marker(p,{title,alt:title,zIndexOffset:kind==='rider'?999:0,icon:L.divIcon({className:'pin '+kind,iconSize:[30,30],html:title[0]})}).addTo(map)
 }
-function draw(coords){line?.remove();line=coords&&L.polyline(coords,{color:'#17181c',weight:5,opacity:.8}).addTo(map)}
+function draw(coords){line?.remove();line=coords&&L.polyline(coords,{color:'#0071e3',weight:5,opacity:.9}).addTo(map)}
 const fit=(...p)=>map.fitBounds(L.latLngBounds(p.filter(Boolean)),{padding:[60,60],maxZoom:16})
 pin('shop','shop',shop,'Shop')
 const nav=a=>$('#nav').innerHTML=`<a href="#" ${a?'':'aria-current="page"'}>Checkout</a><a href="#shop" ${a?'aria-current="page"':''}>Merchant</a>`
@@ -77,7 +77,7 @@ function merchant(){
   document.querySelectorAll('.job').forEach(el=>{
     const o=list[el.dataset.i],f=s=>el.querySelector(s),url=link('rider',o.rider)
     const assign=async()=>{o.rn=f('.rn').value.trim();o.rp=f('.rp').value.trim();orders.save(list);await post('assign',{id:o.id,name:o.rn,phone:o.rp})}
-    f('.send').onclick=()=>{const p=f('.rp').value.replace(/\D/g,'').replace(/^0/,'234');open(`https://wa.me/${p}?text=`+encodeURIComponent(`Delivery ${o.ref}. Open this link and tap Start sharing: ${url}`),'_blank','noopener');assign().catch(fail)}
+    f('.send').onclick=()=>{const p=f('.rp').value.replace(/\D/g,'').replace(/^0/,'234');open(`https://wa.me/${p}?text=`+encodeURIComponent(`Techie Base delivery ${o.ref}. Open this link and tap Start sharing: ${url}`),'_blank','noopener');assign().catch(fail)}
     f('.copy').onclick=busy(f('.copy'),async()=>{await navigator.clipboard.writeText(url);await assign();f('.copy').textContent='Copied'})
     f('.rm').onclick=busy(f('.rm'),async()=>{if(!confirm(`Remove ${o.ref}? Its rider and tracking links stop working.`))return;await post('close',{id:o.id}).catch(e=>{if(e.status!==410)throw e});orders.save(orders.all().filter(x=>x.id!==o.id));location.reload()})
   })
